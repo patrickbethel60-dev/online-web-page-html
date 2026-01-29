@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Modern Electronics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        /* About Section */
+        .about-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            margin: 3rem 0;
+        }
+
+        .about-content h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .about-content p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 3rem 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        /* Product Detail Page */
+        .product-detail {
+            background: white;
+            border-radius: 10px;
+            padding: 3rem;
+            margin: 3rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-detail-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-detail-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 6rem;
+        }
+
+        .product-detail-info h1 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .product-detail-price {
+            font-size: 2.5rem;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-description {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .back-btn {
+            background: #6c757d;
+            margin-bottom: 2rem;
+        }
+
+        /* Checkout Page */
+        .checkout-container {
+            background: white;
+            border-radius: 10px;
+            padding: 3rem;
+            margin: 3rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .checkout-form h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .order-summary {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            height: fit-content;
+        }
+
+        .order-summary h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .product-detail-content,
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">🛒 TechStore</div>
+            <ul>
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                <li><a href="#" onclick="showPage('products')">Products</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="hero">
+            <div class="container">
+                <h1>Welcome to TechStore</h1>
+                <p>Your destination for cutting-edge technology</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="about-content">
+                <h2>Featured Products</h2>
+                <p>Discover our amazing collection of tech products designed to enhance your digital lifestyle. From powerful smartphones to innovative accessories, we have everything you need.</p>
+                <button class="btn" onclick="showPage('products')">Browse Products</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <div class="hero">
+            <div class="container">
+                <h1>About TechStore</h1>
+                <p>Innovation meets excellence</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="about-content">
+                <h2>Our Story</h2>
+                <p>Founded in 2020, TechStore has been at the forefront of bringing cutting-edge technology to consumers worldwide. We believe in making technology accessible, affordable, and enjoyable for everyone.</p>
+                
+                <h2>Our Mission</h2>
+                <p>We strive to provide the best technology products with exceptional customer service. Our curated selection ensures that every product meets our high standards of quality and innovation.</p>
+                
+                <h2>Why Choose Us</h2>
+                <p>With over 50,000 satisfied customers, free shipping on all orders, a 30-day return policy, and 24/7 customer support, we're committed to your satisfaction. Our team of tech experts is always ready to help you find the perfect product for your needs.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products" class="page">
+        <div class="hero">
+            <div class="container">
+                <h1>Our Products</h1>
+                <p>Explore our amazing collection</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </div>
+
+    <!-- Product Detail Page -->
+    <div id="productDetail" class="page">
+        <div class="container">
+            <button class="btn back-btn" onclick="showPage('products')">← Back to Products</button>
+            <div class="product-detail" id="productDetailContent"></div>
+        </div>
+    </div>
+
+    <!-- Checkout Page -->
+    <div id="checkout" class="page">
+        <div class="container">
+            <button class="btn back-btn" onclick="goBackToProduct()">← Back to Product</button>
+            <div class="checkout-container">
+                <div class="checkout-grid">
+                    <div class="checkout-form">
+                        <h2>Shipping Information</h2>
+                        <form id="checkoutForm">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Address</label>
+                                <input type="text" id="address" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="zipCode">Zip Code</label>
+                                <input type="text" id="zipCode" required>
+                            </div>
+                            
+                            <h2 style="margin-top: 2rem; margin-bottom: 1rem; color: #667eea;">Payment Method</h2>
+                            <div class="form-group">
+                                <label for="paymentMethod">Select Payment Method</label>
+                                <select id="paymentMethod" required>
+                                    <option value="">Choose...</option>
+                                    <option value="credit">Credit Card</option>
+                                    <option value="debit">Debit Card</option>
+                                    <option value="paypal">PayPal</option>
+                                    <option value="apple">Apple Pay</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Complete Purchase</button>
+                        </form>
+                    </div>
+                    <div class="order-summary" id="orderSummary"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "Premium Smartphone X1",
+                price: 899,
+                icon: "📱",
+                description: "Experience the future with our flagship smartphone. Features include a stunning 6.7-inch OLED display, 5G connectivity, professional-grade camera system with 108MP main sensor, and lightning-fast performance powered by the latest processor. All-day battery life and wireless charging included."
+            },
+            {
+                id: 2,
+                name: "Wireless Earbuds Pro",
+                price: 199,
+                icon: "🎧",
+                description: "Immerse yourself in superior sound quality with active noise cancellation. These earbuds feature premium audio drivers, spatial audio support, up to 8 hours of battery life per charge, and a sleek charging case that provides an additional 24 hours. Water and sweat resistant for your active lifestyle."
+            },
+            {
+                id: 3,
+                name: "Smart Watch Elite",
+                price: 349,
+                icon: "⌚",
+                description: "Stay connected and healthy with our advanced smartwatch. Track your fitness goals with heart rate monitoring, sleep tracking, and 50+ workout modes. Features an always-on display, GPS navigation, water resistance up to 50m, and seamless integration with your smartphone."
+            },
+            {
+                id: 4,
+                name: "Laptop ProBook 15",
+                price: 1299,
+                icon: "💻",
+                description: "Power through your workday with this high-performance laptop. Equipped with the latest Intel i7 processor, 16GB RAM, 512GB SSD, and a brilliant 15.6-inch 4K display. Perfect for professionals, creators, and gamers alike. Includes backlit keyboard and all-day battery life."
+            },
+            {
+                id: 5,
+                name: "4K Action Camera",
+                price: 299,
+                icon: "📷",
+                description: "Capture every adventure in stunning 4K resolution at 60fps. This rugged action camera is waterproof up to 10m without a case, features advanced image stabilization, voice control, and a touch screen. Includes a variety of mounting accessories for any activity."
+            },
+            {
+                id: 6,
+                name: "Portable Charger 20000mAh",
+                price: 49,
+                icon: "🔋",
+                description: "Never run out of power with this high-capacity portable charger. Features dual USB ports for charging two devices simultaneously, fast charging technology, LED power indicator, and a compact design. Compatible with all smartphones, tablets, and USB devices."
+            }
+        ];
+
+        let currentProduct = null;
+
+        // Initialize
+        function init() {
+            displayProducts();
+        }
+
+        // Show Page
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageName).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Display Products
+        function displayProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card" onclick="showProductDetail(${product.id})">
+                    <div class="product-image">${product.icon}</div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p>${product.description.substring(0, 80)}...</p>
+                        <div class="product-price">$${product.price}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Show Product Detail
+        function showProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            currentProduct = product;
+            
+            const detailContent = document.getElementById('productDetailContent');
+            detailContent.innerHTML = `
+                <div class="product-detail-content">
+                    <div class="product-detail-image">${product.icon}</div>
+                    <div class="product-detail-info">
+                        <h1>${product.name}</h1>
+                        <div class="product-detail-price">$${product.price}</div>
+                        <div class="product-description">
+                            <h3>Product Description</h3>
+                            <p>${product.description}</p>
+                        </div>
+                        <button class="btn" onclick="goToCheckout()">Purchase Now</button>
+                    </div>
+                </div>
+            `;
+            
+            showPage('productDetail');
+        }
+
+        // Go to Checkout
+        function goToCheckout() {
+            if (currentProduct) {
+                const orderSummary = document.getElementById('orderSummary');
+                orderSummary.innerHTML = `
+                    <h2>Order Summary</h2>
+                    <div class="order-item">
+                        <span>${currentProduct.name}</span>
+                        <span>$${currentProduct.price}</span>
+                    </div>
+                    <div class="order-item">
+                        <span>Shipping</span>
+                        <span>FREE</span>
+                    </div>
+                    <div class="order-total">
+                        <span>Total</span>
+                        <span>$${currentProduct.price}</span>
+                    </div>
+                `;
+                showPage('checkout');
+            }
+        }
+
+        // Go back to product from checkout
+        function goBackToProduct() {
+            if (currentProduct) {
+                showProductDetail(currentProduct.id);
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your purchase! Your order has been confirmed. You will receive a confirmation email shortly.');
+            showPage('home');
+            this.reset();
+        });
+
+        // Initialize the app
+        init();
+    </script>
+</body>
+</html>
